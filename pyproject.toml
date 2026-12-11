@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lakehouse-dq-pipeline"
+version = "0.1.0"
+description = "PySpark + Delta Lake medallion pipeline with DQ gates, quarantine accounting, and CDC via Delta MERGE"
+requires-python = ">=3.11"
+dependencies = [
+    "pyspark==3.5.3",
+    "delta-spark==3.2.0",
+]
+
+[tool.setuptools]
+packages = ["lakehouse_dq"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
