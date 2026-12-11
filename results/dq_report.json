@@ -1,0 +1,54 @@
+{
+  "ground_truth": {
+    "base_rows": 60000,
+    "defective_rows_injected": 4200,
+    "defect_counts": {
+      "null_required_field": 1200,
+      "malformed_date": 900,
+      "invalid_amount": 900,
+      "invalid_encounter_type": 600,
+      "discharge_before_admit": 600
+    },
+    "duplicate_copies_injected": 1800
+  },
+  "pipeline": {
+    "rows_in": 61800,
+    "rows_passed_gates": 57600,
+    "rows_quarantined": 4200,
+    "duplicates_removed": 1800,
+    "silver_rows": 55800,
+    "gold_rows": 360
+  },
+  "quarantine_by_reason": {
+    "discharge_before_admit": 600,
+    "malformed_date": 900,
+    "null_required_field": 1200,
+    "invalid_encounter_type": 600,
+    "invalid_amount": 900
+  },
+  "catch_rate": 1.0,
+  "accounting_identity_holds": true,
+  "cdc": {
+    "silver_rows_before": 55800,
+    "silver_rows_after": 56417,
+    "cdc_rows_received": 4548,
+    "updated": 2790,
+    "deleted": 558,
+    "inserted": 1175,
+    "quarantined": 25,
+    "ground_truth": {
+      "seed": 7,
+      "updates": 2790,
+      "deletes": 558,
+      "inserts": 1200,
+      "defective_inserts": 25,
+      "total_cdc_rows": 4548
+    }
+  },
+  "partition_pruning": {
+    "table": "silver",
+    "filter": "admit_date = '2025-02-15'",
+    "total_data_files": 300,
+    "files_read_for_one_day": 3
+  }
+}
